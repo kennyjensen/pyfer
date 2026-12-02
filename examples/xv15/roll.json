@@ -1,0 +1,10 @@
+{
+  "case": "XVROLL",
+  "inputs": ["NAIL"],
+  "outputs": ["P"],
+  "records": [{"path": "roll_sweep.ct"}],
+  "windows": [40, 60],
+  "band": [0.2, 1.0],
+  "points": 49,
+  "overlap": 0.5
+}

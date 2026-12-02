@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11232b" />
+    <title>Pyfer · Signal workbench</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to workbench</a>
+    <aside id="rail">
+      <div class="brand">
+        <img src="./mark.svg" alt="" /><strong>Pyfer</strong>
+      </div>
+      <div class="nav-group">
+        <h2>Workspace</h2>
+        <button class="nav active" data-page="analysis">
+          <i data-icon="wave"></i>Response analysis
+        </button>
+        <button class="nav" data-page="files">
+          <i data-icon="folder"></i>Case files
+        </button>
+        <button class="nav" data-page="history">
+          <i data-icon="history"></i>Run history
+        </button>
+      </div>
+      <div class="nav-group library">
+        <h2>Case library</h2>
+        <div id="cases"></div>
+      </div>
+      <div class="rail-bottom">
+        <button id="guide" class="nav">
+          <i data-icon="book"></i>User guide
+        </button>
+        <div class="version">
+          <span class="tiny-mark">∿</span> Pyfer <span id="version"></span>
+        </div>
+      </div>
+    </aside>
+    <div id="shell">
+      <header class="topbar">
+        <button
+          id="menu"
+          class="iconbtn mobile"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          <i data-icon="menu"></i>
+        </button>
+        <div class="breadcrumbs">
+          <i data-icon="grid"></i><span>Workbench</span
+          ><span class="slash">/</span><b id="crumb">Response analysis</b>
+        </div>
+        <span class="session"
+          ><span class="status-dot"></span>Local session</span
+        >
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="fault" class="fault" role="alert" hidden></div>
+        <div class="heading">
+          <div>
+            <h1 id="page-title">Response analysis</h1>
+            <p id="subtitle">Loading case library…</p>
+          </div>
+          <div class="actions">
+            <button class="button" id="import">
+              <i data-icon="upload"></i>Import case
+            </button>
+            <button class="button primary" id="run" disabled>
+              <i data-icon="play"></i><span>Run analysis</span>
+            </button>
+          </div>
+        </div>
+        <section id="analysis">
+          <div id="metrics" class="metrics"></div>
+          <div class="work-grid">
+            <section class="card plotcard">
+              <div class="card-title">
+                <div class="title-icon">
+                  <i data-icon="chart"></i>
+                  <h2 id="chart-title">Frequency response</h2>
+                </div>
+                <select id="units" aria-label="Frequency units">
+                  <option value="rad/s">rad/s</option>
+                  <option>Hz</option>
+                </select>
+              </div>
+              <div class="plot-tabs" role="group" aria-label="Chart view">
+                <button data-view="bode" class="chosen">Bode plot</button
+                ><button data-view="coherence">Coherence</button
+                ><button data-view="table">Data table</button>
+              </div>
+              <div class="scope" id="scope">
+                <div id="legend"></div>
+                <div class="canvas-wrap">
+                  <canvas
+                    id="chart"
+                    tabindex="0"
+                    aria-label="Response chart. Use left and right arrows to inspect points. Values are also available in the Data table."
+                  ></canvas>
+                  <div id="tooltip" hidden></div>
+                </div>
+              </div>
+              <div id="data-view" hidden></div>
+              <div class="plot-footer">
+                <div class="path">
+                  <i data-icon="route"></i
+                  ><select id="trace" aria-label="Response path"></select>
+                </div>
+                <span id="result-state">Bundled result</span>
+              </div>
+            </section>
+            <section class="card settings">
+              <div class="card-title">
+                <div class="title-icon">
+                  <i data-icon="sliders"></i>
+                  <h2>Analysis setup</h2>
+                </div>
+              </div>
+              <form id="settings">
+                <label>Method<select id="stage"></select></label>
+                <div id="fields"></div>
+              </form>
+              <button id="edit" class="textbtn">
+                <i data-icon="code"></i>Edit case JSON
+              </button>
+            </section>
+          </div>
+          <section class="card results">
+            <div class="card-title">
+              <div class="title-icon">
+                <i data-icon="list"></i>
+                <h2>Result details</h2>
+              </div>
+              <button class="button small" id="export" disabled>
+                <i data-icon="download"></i>Export results
+              </button>
+            </div>
+            <div id="detail"></div>
+          </section>
+        </section>
+        <section id="files" class="card altpage" hidden></section>
+        <section id="history" class="card altpage" hidden></section>
+        <div id="notice" class="notice" role="status"></div>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button class="iconbtn" id="close" aria-label="Close dialog">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <noscript>Enable JavaScript to use the Pyfer workbench.</noscript>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

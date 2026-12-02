@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyfer"
+version = "0.3.0"
+description = "Frequency-domain system identification for sampled dynamic systems"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.10"]
+
+[project.scripts]
+pyfer = "pyfer.cli:main"
+
+[tool.setuptools]
+packages = ["pyfer"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.6"]

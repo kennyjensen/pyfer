@@ -1,0 +1,11 @@
+{
+  "case": "LHEAVE",
+  "derivid": {
+    "model": {"F": [["Zw"]], "G": [["Zcol"]], "H": [[0]], "Hdot": [[1]], "D": [[0]]},
+    "parameters": ["damping", "Zcol"],
+    "constraints": {"Zw": "-damping"},
+    "initial": [0.15, -6],
+    "bounds": [[0, -20], [2, -1]],
+    "observations": [{"response": "flight.csv", "band": [0.2, 3], "coherence_weight": true}]
+  }
+}

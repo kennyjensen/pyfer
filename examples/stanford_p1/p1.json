@@ -1,0 +1,358 @@
+{
+  "case": "P1",
+  "records": [
+    {
+      "format": "MAT",
+      "path": "P1_Final_Sweep.mat"
+    }
+  ],
+  "inputs": [
+    "del"
+  ],
+  "channels": {
+    "del": {
+      "delta": 1
+    }
+  },
+  "outputs": [
+    "ay",
+    "beta",
+    "p",
+    "phi",
+    "r"
+  ],
+  "windows": [
+    15,
+    11.5,
+    8,
+    4.5,
+    2
+  ],
+  "overlap": 0.8,
+  "window_options": [
+    {
+      "band": [
+        0.41887902047863906,
+        55
+      ],
+      "points": 201
+    },
+    {
+      "band": [
+        0.5463639397547466,
+        55
+      ],
+      "points": 201
+    },
+    {
+      "band": [
+        0.7853981633974483,
+        55
+      ],
+      "points": 201
+    },
+    {
+      "band": [
+        1.3962634015954636,
+        55
+      ],
+      "points": 201
+    },
+    {
+      "band": [
+        3.141592653589793,
+        55
+      ],
+      "points": 201
+    }
+  ],
+  "derivid": {
+    "model": {
+      "F": [
+        [
+          "Yv",
+          0,
+          "Yr",
+          32.17
+        ],
+        [
+          "Lv",
+          0,
+          "Lr",
+          "Lphi"
+        ],
+        [
+          0,
+          "Np",
+          "Nr",
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "G": [
+        [
+          "Ydel"
+        ],
+        [
+          "Ldel"
+        ],
+        [
+          "Ndel"
+        ],
+        [
+          0
+        ]
+      ],
+      "H": [
+        [
+          0,
+          0,
+          33,
+          -32.17
+        ],
+        [
+          0.030303030303030304,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "Hdot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "D": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "Tau": [
+        [
+          "delay"
+        ],
+        [
+          "delay"
+        ],
+        [
+          "delay"
+        ],
+        [
+          "delay"
+        ],
+        [
+          "delay"
+        ]
+      ]
+    },
+    "parameters": [
+      "Yv",
+      "Yr",
+      "Lv",
+      "Lr",
+      "Lphi",
+      "Np",
+      "Nr",
+      "Ydel",
+      "Ldel",
+      "Ndel",
+      "delay"
+    ],
+    "initial": [
+      -3,
+      -45,
+      1,
+      -20,
+      -60,
+      8,
+      -35,
+      250,
+      85,
+      120,
+      0.02
+    ],
+    "bounds": [
+      [
+        -25,
+        -150,
+        -30,
+        -140,
+        -400,
+        -100,
+        -180,
+        10,
+        -200,
+        5,
+        0
+      ],
+      [
+        0,
+        -1,
+        30,
+        20,
+        -1,
+        100,
+        -1,
+        800,
+        400,
+        400,
+        0.2
+      ]
+    ],
+    "coherence_weight": true,
+    "observations": [
+      {
+        "response": "results/P1_COM_ABCDE_del_ay.txt",
+        "output": 0,
+        "band": [
+          0.4189,
+          52.15
+        ],
+        "log_points": 20
+      },
+      {
+        "response": "results/P1_COM_ABCDE_del_beta.txt",
+        "output": 1,
+        "band": [
+          0.4189,
+          41.86
+        ],
+        "log_points": 20
+      },
+      {
+        "response": "results/P1_COM_ABCDE_del_p.txt",
+        "output": 2,
+        "band": [
+          1.15,
+          20
+        ],
+        "log_points": 20
+      },
+      {
+        "response": "results/P1_COM_ABCDE_del_phi.txt",
+        "output": 3,
+        "band": [
+          0.4189,
+          20
+        ],
+        "log_points": 20
+      },
+      {
+        "response": "results/P1_COM_ABCDE_del_r.txt",
+        "output": 4,
+        "band": [
+          0.4189,
+          53.7
+        ],
+        "log_points": 20
+      }
+    ]
+  },
+  "verify": {
+    "record": {
+      "format": "MAT",
+      "path": "P1_Final_Verify.mat",
+      "start": 2,
+      "stop": 24.998
+    },
+    "conditioning": [
+      {
+        "rate_hz": 25
+      }
+    ],
+    "inputs": [
+      "delta"
+    ],
+    "outputs": [
+      "ay",
+      "p",
+      "r"
+    ],
+    "model_outputs": [
+      0,
+      2,
+      4
+    ],
+    "weights": [
+      1,
+      57.3,
+      57.3
+    ],
+    "model": "results/P1_DERIVID.json",
+    "estimate": {
+      "state_biases": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_biases": [
+        0,
+        1,
+        2
+      ]
+    }
+  }
+}

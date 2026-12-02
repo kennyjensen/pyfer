@@ -1,0 +1,83 @@
+{
+  "case": "XVLATSWP",
+  "records": [
+    {
+      "format": "TYPE1",
+      "flight": 150,
+      "event": 883,
+      "dt": 0.004
+    },
+    {
+      "format": "TYPE1",
+      "flight": 150,
+      "event": 884,
+      "dt": 0.004
+    }
+  ],
+  "inputs": [
+    "AIL",
+    "RUD"
+  ],
+  "outputs": [
+    "P",
+    "R",
+    "AY",
+    "VDOT"
+  ],
+  "channels": {
+    "AIL": {
+      "D645": 1
+    },
+    "RUD": {
+      "D284": 1
+    },
+    "P": {
+      "V012": 0.0175
+    },
+    "R": {
+      "V014": 0.0175
+    },
+    "AY": {
+      "A300": 32.174
+    },
+    "VDOT": {
+      "VDOT": 1
+    }
+  },
+  "conditioning": [
+    {
+      "lowpass_hz": 4
+    },
+    {
+      "rate_hz": 25
+    }
+  ],
+  "windows": [
+    45,
+    40,
+    30,
+    20,
+    15
+  ],
+  "cross_inputs": true,
+  "band": [
+    0.1,
+    10
+  ],
+  "points": 1000,
+  "overlap": 0.8,
+  "composite_source": "MIS",
+  "window_options": [
+    {
+      "band": [
+        0.13963,
+        31.4159
+      ],
+      "points": 923
+    },
+    {},
+    {},
+    {},
+    {}
+  ]
+}
