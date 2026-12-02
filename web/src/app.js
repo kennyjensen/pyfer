@@ -602,7 +602,11 @@ function renderTable(v, tr, units) {
   const cols = tableColumns(v, tr, units),
     table = el("table"),
     head = table.createTHead().insertRow();
-  for (const [title] of cols) head.append(el("th", "", title));
+  for (const [title] of cols) {
+    const header = el("th", "", title);
+    header.scope = "col";
+    head.append(header);
+  }
   const body = table.createTBody(),
     count = tr.x.length,
     pages = Math.ceil(count / 25);
